@@ -30,18 +30,18 @@ export default function Admin() {
   const fetchBookings = async () => {
     try {
       const bookingsData = await get<BookingDataRespons[]>(
-        `https://school-restaurant-api.azurewebsites.net/booking/restaurant/67acc4a7f9568e2823b764ab`
+        `https://school-restaurant-api.azurewebsites.net/booking/restaurant/67acc4a7f9568e2823b764ab`,
       );
 
       const bookingWithCustomer = await Promise.all(
         bookingsData.map(async (booking) => {
           const customer = await get<Customer>(
-            `https://school-restaurant-api.azurewebsites.net/customer/${booking.customerId}`
+            `https://school-restaurant-api.azurewebsites.net/customer/${booking.customerId}`,
           );
           const customerData = Array.isArray(customer) ? customer[0] : customer;
 
           return { ...booking, customer: customerData };
-        })
+        }),
       );
       console.log("hej", bookingWithCustomer);
 
@@ -49,7 +49,7 @@ export default function Admin() {
     } catch (error) {
       setError(
         "Kunde inte hämta bokningar: " +
-          (error instanceof Error ? error.message : "Ett okänt fel inträffade")
+          (error instanceof Error ? error.message : "Ett okänt fel inträffade"),
       );
     } finally {
       setLoading(false);
@@ -59,7 +59,7 @@ export default function Admin() {
   const handleDelete = async (bookingId: string) => {
     try {
       await remove(
-        `https://school-restaurant-api.azurewebsites.net/booking/delete/${bookingId}`
+        `https://school-restaurant-api.azurewebsites.net/booking/delete/${bookingId}`,
       );
       setBookings(bookings.filter((booking) => booking._id !== bookingId));
       alert("Bokningen har raderats!");
